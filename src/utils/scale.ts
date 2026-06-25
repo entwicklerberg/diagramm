@@ -1,3 +1,5 @@
+import type { ViewRange } from '../types'
+
 export interface PlotArea {
   left: number
   top: number
@@ -36,6 +38,24 @@ export function numericExtent(values: number[]): [number, number] {
   }
   if (min === max) return [min - 1, max + 1]
   return [min, max]
+}
+
+/**
+ * X domain is `viewRangeX` when given, else the full extent of all series.
+ * Y domain auto-fits to whatever data falls inside that x window, so
+ * zooming the x axis keeps the visible data filling the chart vertically.
+ */
+export function resolveCartesianDomains(
+  seriesXY: Array<{ x: number[]; y: number[] }>,
+  viewRangeX?: ViewRange
+): { xDomain: ViewRange; yDomain: ViewRange } {
+  const allX = seriesXY.flatMap((s) => s.x)
+  const xDomain = viewRangeX ?? numericExtent(allX)
+
+  const visibleY = seriesXY.flatMap((s) =>
+    s.x.flatMap((x, i) => (x >= xDomain[0] && x <= xDomain[1] ? [s.y[i]!] : []))
+  )
+  return { xDomain, yDomain: numericExtent(visibleY) }
 }
 
 export function scaleLinear(domain: [number, number], range: [number, number]): (value: number) => number {

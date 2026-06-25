@@ -29,7 +29,8 @@ export function normalizeConfig(config: ChartConfig): NormalizedConfig {
       y: config.axisTitles?.y ?? ''
     },
     pointRadius: config.point?.radius ?? DEFAULT_POINT_RADIUS,
-    lineWidth: config.line?.width ?? DEFAULT_LINE_WIDTH
+    lineWidth: config.line?.width ?? DEFAULT_LINE_WIDTH,
+    viewRangeX: config.viewRange?.x
   }
 }
 

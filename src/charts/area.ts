@@ -1,23 +1,27 @@
 import type { ChartRenderer, NormalizedSeries } from '../types'
-import { computePlotArea, numericExtent, scaleLinear } from '../utils/scale'
+import { computePlotArea, resolveCartesianDomains, scaleLinear } from '../utils/scale'
 import { drawAxes } from '../utils/axes'
 import { xValuesToLabels, xValuesToNumbers } from '../utils/xaxis'
 
 export const drawArea: ChartRenderer = async ({ ctx, width, height }, config) => {
   const area = computePlotArea(width, height, config.axisTitles)
-  const allX = config.series.flatMap((s) => xValuesToNumbers(s.x))
-  const allY = config.series.flatMap((s) => s.y)
-  const [xMin, xMax] = numericExtent(allX)
-  const [yMinRaw, yMax] = numericExtent(allY)
-  const yMin = Math.min(0, yMinRaw)
+  const numericSeries = config.series.map((s) => ({ x: xValuesToNumbers(s.x), y: s.y }))
+  const { xDomain, yDomain } = resolveCartesianDomains(numericSeries, config.viewRangeX)
+  const yMin = Math.min(0, yDomain[0])
+  const yMax = yDomain[1]
 
-  const xScale = scaleLinear([xMin, xMax], [area.left, area.left + area.width])
+  const xScale = scaleLinear(xDomain, [area.left, area.left + area.width])
   const yScale = scaleLinear([yMin, yMax], [area.top + area.height, area.top])
   const baseline = yScale(Math.max(yMin, 0))
 
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(area.left, area.top, area.width, area.height)
+  ctx.clip()
   for (const series of config.series) {
     drawSeriesArea(ctx, series, xScale, yScale, baseline, config.lineWidth)
   }
+  ctx.restore()
 
   const firstSeries = config.series[0]
   drawAxes(ctx, {

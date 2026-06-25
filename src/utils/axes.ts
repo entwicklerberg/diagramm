@@ -46,6 +46,7 @@ export function drawAxes(ctx: CanvasRenderingContext2D, opts: AxisOptions): void
     const x = xPositions[i]
     const label = xLabels[i]
     if (x === undefined || label === undefined) continue
+    if (x < area.left || x > area.left + area.width) continue
     ctx.fillText(label, x, area.top + area.height + 6)
   }
 

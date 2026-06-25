@@ -101,6 +101,36 @@ await drawChart('#chart', {
 })
 ```
 
+## Zoom and pan
+
+`enableZoomPan` wires mouse wheel zoom, drag-to-pan and double-click-to-reset
+onto an already-drawn chart. It's opt-in - `drawChart` itself stays a
+one-shot, listener-free render:
+
+```ts
+import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// later, e.g. on unmount:
+controller.destroy()
+// or wire to a "reset zoom" button:
+controller.resetView()
+```
+
+Only meaningful for **line**, **area** and **scatter** (numeric x axis) -
+bar (categorical x) and pie (no axis) ignore it. Zooming narrows the visible
+x range; y auto-fits to whatever data falls inside it. You can also set the
+initial window yourself via `viewRange`:
+
+```ts
+{ x: [...], y: [...], viewRange: { x: [10, 50] } }
+```
+
 ## Config reference
 
 ```ts
@@ -117,6 +147,7 @@ interface ChartConfig {
   axisTitles?: { x?: string; y?: string }
   point?: { radius?: number } // default 3
   line?: { width?: number }   // default 2
+  viewRange?: { x?: [number, number] } // initial zoom window (line/area/scatter only)
 }
 ```
 

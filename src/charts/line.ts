@@ -1,28 +1,31 @@
 import type { ChartRenderer, NormalizedSeries } from '../types'
-import { computePlotArea, numericExtent, scaleLinear } from '../utils/scale'
+import { computePlotArea, resolveCartesianDomains, scaleLinear } from '../utils/scale'
 import { drawAxes } from '../utils/axes'
 import { xValuesToLabels, xValuesToNumbers } from '../utils/xaxis'
 
 export const drawLine: ChartRenderer = async ({ ctx, width, height }, config) => {
   const area = computePlotArea(width, height, config.axisTitles)
-  const allX = config.series.flatMap((s) => xValuesToNumbers(s.x))
-  const allY = config.series.flatMap((s) => s.y)
-  const [xMin, xMax] = numericExtent(allX)
-  const [yMin, yMax] = numericExtent(allY)
+  const numericSeries = config.series.map((s) => ({ x: xValuesToNumbers(s.x), y: s.y }))
+  const { xDomain, yDomain } = resolveCartesianDomains(numericSeries, config.viewRangeX)
 
-  const xScale = scaleLinear([xMin, xMax], [area.left, area.left + area.width])
-  const yScale = scaleLinear([yMin, yMax], [area.top + area.height, area.top])
+  const xScale = scaleLinear(xDomain, [area.left, area.left + area.width])
+  const yScale = scaleLinear(yDomain, [area.top + area.height, area.top])
 
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(area.left, area.top, area.width, area.height)
+  ctx.clip()
   for (const series of config.series) {
     drawSeriesLine(ctx, series, xScale, yScale, config.lineWidth, config.pointRadius)
   }
+  ctx.restore()
 
   const firstSeries = config.series[0]
   drawAxes(ctx, {
     area,
     xLabels: firstSeries ? xValuesToLabels(firstSeries.x) : [],
     xPositions: firstSeries ? xValuesToNumbers(firstSeries.x).map(xScale) : [],
-    yDomain: [yMin, yMax],
+    yDomain,
     yToPixel: yScale,
     xTitle: config.axisTitles.x,
     yTitle: config.axisTitles.y
