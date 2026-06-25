@@ -1,5 +1,5 @@
-import type { ChartRenderer } from '../types'
-import { computePlotArea, numericExtent, scaleBand, scaleLinear } from '../utils/scale'
+import type { ChartRenderer, NormalizedSeries } from '../types'
+import { type BandScale, computePlotArea, numericExtent, scaleBand, scaleLinear } from '../utils/scale'
 import { drawAxes } from '../utils/axes'
 import { xValuesToLabels } from '../utils/xaxis'
 
@@ -14,19 +14,7 @@ export const drawBar: ChartRenderer = async ({ ctx, width, height }, config) => 
   const yScale = scaleLinear([yMin, yMax], [area.top + area.height, area.top])
   const zeroY = yScale(0)
 
-  const seriesCount = config.series.length || 1
-  const barWidth = band.bandwidth / seriesCount
-
-  config.series.forEach((series, seriesIndex) => {
-    series.y.forEach((value, i) => {
-      const barX = band.position(i) + barWidth * seriesIndex
-      const barY = yScale(value)
-      const top = Math.min(barY, zeroY)
-      const barHeight = Math.max(1, Math.abs(barY - zeroY))
-      ctx.fillStyle = series.colors[i] ?? series.colors[0] ?? '#3b82f6'
-      ctx.fillRect(barX, top, Math.max(1, barWidth * 0.9), barHeight)
-    })
-  })
+  drawSeriesBars(ctx, config.series, band, yScale, zeroY)
 
   const labelSeries = config.series[0]
   drawAxes(ctx, {
@@ -37,5 +25,31 @@ export const drawBar: ChartRenderer = async ({ ctx, width, height }, config) => 
     yToPixel: yScale,
     xTitle: config.axisTitles.x,
     yTitle: config.axisTitles.y
+  })
+}
+
+/** Draws a group of bar series side by side within each category band.
+ * `barSeries` should be only the bar-type series of a chart - the combo
+ * renderer passes just its bar subset so grouping width only accounts for
+ * actual bars, not any line/scatter series sharing the same chart. */
+export function drawSeriesBars(
+  ctx: CanvasRenderingContext2D,
+  barSeries: NormalizedSeries[],
+  band: BandScale,
+  yScale: (v: number) => number,
+  zeroY: number
+): void {
+  const seriesCount = barSeries.length || 1
+  const barWidth = band.bandwidth / seriesCount
+
+  barSeries.forEach((series, seriesIndex) => {
+    series.y.forEach((value, i) => {
+      const barX = band.position(i) + barWidth * seriesIndex
+      const barY = yScale(value)
+      const top = Math.min(barY, zeroY)
+      const barHeight = Math.max(1, Math.abs(barY - zeroY))
+      ctx.fillStyle = series.colors[i] ?? series.colors[0] ?? '#3b82f6'
+      ctx.fillRect(barX, top, Math.max(1, barWidth * 0.9), barHeight)
+    })
   })
 }

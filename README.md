@@ -59,6 +59,29 @@ await drawChart('#chart', {
 })
 ```
 
+## Combining chart types
+
+Give a series its own `type` to override the chart-level type, so different
+series render as different chart types in the same chart - e.g. bars with a
+line and a scatter overlay, all on shared axes:
+
+```ts
+await drawChart('#chart', {
+  axisTitles: { x: 'Квартал', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Выручка', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'План', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Факт. точки', color: '#1d4ed8' }
+  ]
+})
+```
+
+Works for any mix of `line`, `area`, `bar` and `scatter`. `pie` can't be
+combined with the others (it has no x/y axis) - mixing it in throws. If any
+series is a `bar`, every series in that chart is positioned by category
+index, same as a standalone bar chart, so lines/points line up with the
+bars instead of their own numeric x values.
+
 ## Pie charts
 
 Pie charts reuse the same `x`/`y` shape: `x` holds the sector labels, `y`
@@ -140,7 +163,13 @@ interface ChartConfig {
   y?: number[]
   label?: string
   color?: string | string[]
-  series?: { x: (number | string)[]; y: number[]; label?: string; color?: string | string[] }[]
+  series?: {
+    x: (number | string)[]
+    y: number[]
+    label?: string
+    color?: string | string[]
+    type?: 'line' | 'area' | 'bar' | 'scatter' | 'pie' // overrides the chart-level type for this series
+  }[]
   width?: number    // default 600
   height?: number   // default 400
   background?: string // default '#ffffff'

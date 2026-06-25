@@ -42,4 +42,37 @@ describe('normalizeConfig', () => {
     expect(result.pointRadius).toBe(3)
     expect(result.lineWidth).toBe(2)
   })
+
+  it('resolves each series type from its own override, falling back to the chart-level type', () => {
+    const result = normalizeConfig({
+      type: 'bar',
+      series: [
+        { x: [1, 2], y: [1, 2] },
+        { x: [1, 2], y: [3, 4], type: 'line' }
+      ]
+    })
+    expect(result.series[0]!.type).toBe('bar')
+    expect(result.series[1]!.type).toBe('line')
+  })
+
+  it('defaults every series to line when no chart-level or series-level type is given', () => {
+    const result = normalizeConfig({ x: [1, 2], y: [1, 2] })
+    expect(result.series[0]!.type).toBe('line')
+  })
+
+  it('throws when pie is mixed with another chart type', () => {
+    expect(() =>
+      normalizeConfig({
+        series: [
+          { x: ['a', 'b'], y: [1, 2], type: 'pie' },
+          { x: [1, 2], y: [3, 4], type: 'line' }
+        ]
+      })
+    ).toThrow(/pie.*cannot be combined/)
+  })
+
+  it('allows a lone pie series even without a chart-level type', () => {
+    const result = normalizeConfig({ series: [{ x: ['a', 'b'], y: [1, 2], type: 'pie' }] })
+    expect(result.series[0]!.type).toBe('pie')
+  })
 })

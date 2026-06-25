@@ -15,8 +15,14 @@ export function normalizeConfig(config: ChartConfig): NormalizedConfig {
     x: s.x,
     y: s.y,
     label: s.label ?? `Series ${index + 1}`,
-    colors: resolveSeriesColors(s.color, s.y.length, index)
+    colors: resolveSeriesColors(s.color, s.y.length, index),
+    type: s.type ?? type
   }))
+
+  const seriesTypes = new Set(series.map((s) => s.type))
+  if (seriesTypes.has('pie') && seriesTypes.size > 1) {
+    throw new Error("diagramm: 'pie' cannot be combined with other chart types in the same chart")
+  }
 
   return {
     type,

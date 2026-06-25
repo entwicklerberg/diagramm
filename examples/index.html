@@ -68,6 +68,10 @@
       <div class="hint">колесо мыши - зум, перетаскивание - панорама, 2x клик - сброс</div>
       <button id="reset-zoom">Reset zoom</button>
     </figure>
+    <figure>
+      <figcaption>combo: bar + 2 line + scatter</figcaption>
+      <canvas id="chart-combo"></canvas>
+    </figure>
 
     <script type="module">
       import { drawChart, enableZoomPan } from '../dist/index.js'
@@ -132,6 +136,17 @@
       const zoomCanvas = document.querySelector('#chart-zoom')
       const zoomController = enableZoomPan(zoomCanvas, zoomConfig)
       document.querySelector('#reset-zoom').addEventListener('click', () => zoomController.resetView())
+
+      const quarters = ['Q1', 'Q2', 'Q3', 'Q4']
+      await drawChart('#chart-combo', {
+        axisTitles: { x: 'Квартал', y: 'USD' },
+        series: [
+          { type: 'bar', x: quarters, y: [40, 55, 32, 60], label: 'Выручка', color: '#bfdbfe' },
+          { type: 'line', x: quarters, y: [35, 50, 38, 58], label: 'План', color: '#ef4444' },
+          { type: 'line', x: quarters, y: [30, 45, 40, 55], label: 'Прогноз', color: '#10b981' },
+          { type: 'scatter', x: quarters, y: [42, 53, 30, 62], label: 'Факт. точки', color: '#1d4ed8' }
+        ]
+      })
     </script>
   </body>
 </html>

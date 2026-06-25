@@ -19,7 +19,7 @@ export const drawArea: ChartRenderer = async ({ ctx, width, height }, config) =>
   ctx.rect(area.left, area.top, area.width, area.height)
   ctx.clip()
   for (const series of config.series) {
-    drawSeriesArea(ctx, series, xScale, yScale, baseline, config.lineWidth)
+    drawSeriesArea(ctx, xValuesToNumbers(series.x), series, xScale, yScale, baseline, config.lineWidth)
   }
   ctx.restore()
 
@@ -35,15 +35,18 @@ export const drawArea: ChartRenderer = async ({ ctx, width, height }, config) =>
   })
 }
 
-function drawSeriesArea(
+/** Draws one series as a filled area (+ stroke). `xs` are already-resolved
+ * numeric x positions, see drawSeriesLine for why this takes them as a
+ * parameter instead of recomputing from `series.x`. */
+export function drawSeriesArea(
   ctx: CanvasRenderingContext2D,
+  xs: number[],
   series: NormalizedSeries,
   xScale: (v: number) => number,
   yScale: (v: number) => number,
   baseline: number,
   lineWidth: number
 ): void {
-  const xs = xValuesToNumbers(series.x)
   if (xs.length === 0) return
   const color = series.colors[0] ?? '#3b82f6'
   const firstX = xs[0]!

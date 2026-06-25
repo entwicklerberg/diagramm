@@ -1,17 +1,23 @@
 export type ChartType = 'line' | 'area' | 'bar' | 'scatter' | 'pie'
 
+/** Every chart type except pie - the ones that can be combined in one chart. */
+export type CartesianChartType = Exclude<ChartType, 'pie'>
+
 export type DataValue = number | string
 
 /** A numeric window into one axis. min/max are in data space, not pixels. */
 export type ViewRange = [number, number]
 
 /** One series as supplied by the caller. `color` is either a single color
- * applied to the whole series, or one color per point/sector. */
+ * applied to the whole series, or one color per point/sector. `type`
+ * overrides the chart-level type, so different series can render as
+ * different chart types in the same chart (e.g. bars + a line overlay). */
 export interface SeriesInput {
   x: DataValue[]
   y: number[]
   label?: string
   color?: string | string[]
+  type?: ChartType
 }
 
 /** Public config accepted by drawChart(). Top-level x/y/color/label is
@@ -44,12 +50,14 @@ export interface ChartConfig {
 }
 
 /** Series after normalization: colors is always resolved to one entry
- * per data point (never empty, never a bare string). */
+ * per data point (never empty, never a bare string), and type is always
+ * resolved (falls back to the chart-level type, then 'line'). */
 export interface NormalizedSeries {
   x: DataValue[]
   y: number[]
   label: string
   colors: string[]
+  type: ChartType
 }
 
 export interface NormalizedConfig {

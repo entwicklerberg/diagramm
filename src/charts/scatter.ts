@@ -1,4 +1,4 @@
-import type { ChartRenderer } from '../types'
+import type { ChartRenderer, NormalizedSeries } from '../types'
 import { computePlotArea, resolveCartesianDomains, scaleLinear } from '../utils/scale'
 import { drawAxes } from '../utils/axes'
 import { xValuesToLabels, xValuesToNumbers } from '../utils/xaxis'
@@ -16,13 +16,7 @@ export const drawScatter: ChartRenderer = async ({ ctx, width, height }, config)
   ctx.rect(area.left, area.top, area.width, area.height)
   ctx.clip()
   for (const series of config.series) {
-    const xs = xValuesToNumbers(series.x)
-    xs.forEach((x, i) => {
-      ctx.beginPath()
-      ctx.fillStyle = series.colors[i] ?? series.colors[0] ?? '#3b82f6'
-      ctx.arc(xScale(x), yScale(series.y[i]!), config.pointRadius, 0, Math.PI * 2)
-      ctx.fill()
-    })
+    drawSeriesScatter(ctx, xValuesToNumbers(series.x), series, xScale, yScale, config.pointRadius)
   }
   ctx.restore()
 
@@ -35,5 +29,23 @@ export const drawScatter: ChartRenderer = async ({ ctx, width, height }, config)
     yToPixel: yScale,
     xTitle: config.axisTitles.x,
     yTitle: config.axisTitles.y
+  })
+}
+
+/** Draws one series as points. `xs` are already-resolved numeric x
+ * positions, see drawSeriesLine for why this takes them as a parameter. */
+export function drawSeriesScatter(
+  ctx: CanvasRenderingContext2D,
+  xs: number[],
+  series: NormalizedSeries,
+  xScale: (v: number) => number,
+  yScale: (v: number) => number,
+  pointRadius: number
+): void {
+  xs.forEach((x, i) => {
+    ctx.beginPath()
+    ctx.fillStyle = series.colors[i] ?? series.colors[0] ?? '#3b82f6'
+    ctx.arc(xScale(x), yScale(series.y[i]!), pointRadius, 0, Math.PI * 2)
+    ctx.fill()
   })
 }

@@ -16,7 +16,7 @@ export const drawLine: ChartRenderer = async ({ ctx, width, height }, config) =>
   ctx.rect(area.left, area.top, area.width, area.height)
   ctx.clip()
   for (const series of config.series) {
-    drawSeriesLine(ctx, series, xScale, yScale, config.lineWidth, config.pointRadius)
+    drawSeriesLine(ctx, xValuesToNumbers(series.x), series, xScale, yScale, config.lineWidth, config.pointRadius)
   }
   ctx.restore()
 
@@ -32,15 +32,19 @@ export const drawLine: ChartRenderer = async ({ ctx, width, height }, config) =>
   })
 }
 
-function drawSeriesLine(
+/** Draws one series as a line (+ points). `xs` are already-resolved numeric
+ * x positions - either real values or category indices - so this can be
+ * reused by the combo renderer, which may want band-aligned positions
+ * instead of `xValuesToNumbers(series.x)`. */
+export function drawSeriesLine(
   ctx: CanvasRenderingContext2D,
+  xs: number[],
   series: NormalizedSeries,
   xScale: (v: number) => number,
   yScale: (v: number) => number,
   lineWidth: number,
   pointRadius: number
 ): void {
-  const xs = xValuesToNumbers(series.x)
   if (xs.length === 0) return
 
   ctx.save()
