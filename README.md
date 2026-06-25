@@ -1,0 +1,137 @@
+# diagramm
+
+Async canvas chart library. Draws line, area, bar, scatter and pie charts
+from a simple `{x, y}` shape onto a `<canvas>`.
+
+## Install
+
+```bash
+npm install diagramm
+```
+
+## Usage
+
+```ts
+import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})
+```
+
+`drawChart` accepts a `<canvas>` element or a CSS selector string, and
+always returns a `Promise<void>` (every function in this library is async,
+so future versions can do real async work - loading fonts/images, rendering
+in a worker - without changing the public API).
+
+## Chart types
+
+Set `type` to choose the chart (`'line'` is the default):
+
+```ts
+await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})
+```
+
+Each chart type lives in its own module under `src/charts/` and is also
+exported individually for direct use:
+
+```ts
+import { drawBar } from 'diagramm'
+```
+
+## Multiple series
+
+Use `series` to draw multiple lines / grouped bars / multiple point sets in
+one chart. Each series can have its own `x`, `label` and `color`:
+
+```ts
+await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Доходы', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Расходы', color: '#ef4444' }
+  ]
+})
+```
+
+## Pie charts
+
+Pie charts reuse the same `x`/`y` shape: `x` holds the sector labels, `y`
+holds the values.
+
+```ts
+await drawChart('#chart', {
+  type: 'pie',
+  x: ['Chrome', 'Firefox', 'Safari', 'Other'],
+  y: [60, 20, 15, 5],
+  color: ['#3b82f6', '#ef4444', '#f59e0b', '#9ca3af']
+})
+```
+
+## Color
+
+`color` accepts either a single string (applied to the whole series) or an
+array of strings (cycled per point/sector):
+
+```ts
+{ color: '#3b82f6' }                          // one color for the whole line
+{ color: ['#3b82f6', '#ef4444', '#10b981'] }    // one color per point/sector
+```
+
+If omitted, colors are assigned from a built-in default palette by series
+index.
+
+## Styling and axes
+
+```ts
+await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Месяц', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})
+```
+
+## Config reference
+
+```ts
+interface ChartConfig {
+  type?: 'line' | 'area' | 'bar' | 'scatter' | 'pie' // default 'line'
+  x?: (number | string)[]
+  y?: number[]
+  label?: string
+  color?: string | string[]
+  series?: { x: (number | string)[]; y: number[]; label?: string; color?: string | string[] }[]
+  width?: number    // default 600
+  height?: number   // default 400
+  background?: string // default '#ffffff'
+  axisTitles?: { x?: string; y?: string }
+  point?: { radius?: number } // default 3
+  line?: { width?: number }   // default 2
+}
+```
+
+Provide either top-level `x`/`y` (shorthand for one series) or `series`
+(for multiple). `x` values can be numbers or strings - strings are treated
+as categories and spaced evenly.
+
+## Development
+
+```bash
+npm install
+npm run build      # bundle to dist/ (ESM + CJS + .d.ts) via tsup
+npm test           # vitest
+npm run typecheck  # tsc --noEmit
+```
+
+Open `examples/index.html` (after `npm run build`) in a browser to see all
+chart types rendered side by side.
