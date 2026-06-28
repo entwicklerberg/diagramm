@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "tagline": "Gráficos minimalistas para la web moderna",
+    "description": "Una biblioteca de JavaScript ligera y flexible para crear hermosos gráficos con facilidad."
+  },
+  "sidebar": {
+    "overview": "Resumen",
+    "examples": "Ejemplos",
+    "introduction": "Introducción",
+    "features": "Características",
+    "examplesItem": "Ejemplos",
+    "apiReference": "Referencia de API",
+    "options": "Opciones",
+    "methods": "Métodos",
+    "types": "Tipos",
+    "changelog": "Registro de cambios",
+    "lineChart": "Gráfico de líneas",
+    "barChart": "Gráfico de barras",
+    "areaChart": "Gráfico de área",
+    "pieChart": "Gráfico circular",
+    "mixedChart": "Gráfico mixto",
+    "license": "Licencia",
+    "size": "Tamaño",
+    "dependencies": "Dependencias"
+  },
+  "intro": {
+    "title": "Introducción",
+    "text": "diagramm es una biblioteca de gráficos mínima y fácil de usar que te ayuda a visualizar datos de forma hermosa con solo unas pocas líneas de código."
+  },
+  "features": {
+    "title": "Características",
+    "lightweight": "Ligero",
+    "lightweightDesc": "Tamaño pequeño sin dependencias.",
+    "fast": "Rápido",
+    "fastDesc": "Optimizado para el rendimiento.",
+    "customizable": "Personalizable",
+    "customizableDesc": "Personaliza colores y estilos fácilmente.",
+    "responsive": "Responsivo",
+    "responsiveDesc": "Se ve genial en cualquier dispositivo."
+  },
+  "examples": {
+    "title": "Ejemplos",
+    "line": "Gráfico de líneas",
+    "bar": "Gráfico de barras",
+    "area": "Gráfico de área",
+    "pie": "Gráfico circular",
+    "mixed": "Gráfico mixto"
+  },
+  "installation": {
+    "title": "Instalación",
+    "via": "Instalar vía npm:"
+  }
+}

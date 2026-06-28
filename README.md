@@ -53,8 +53,8 @@ one chart. Each series can have its own `x`, `label` and `color`:
 await drawChart('#chart', {
   type: 'line',
   series: [
-    { x: [1, 2, 3], y: [10, 20, 15], label: 'Доходы', color: '#3b82f6' },
-    { x: [1, 2, 3], y: [5, 8, 12], label: 'Расходы', color: '#ef4444' }
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Einnahmen', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Ausgaben', color: '#ef4444' }
   ]
 })
 ```
@@ -67,11 +67,11 @@ line and a scatter overlay, all on shared axes:
 
 ```ts
 await drawChart('#chart', {
-  axisTitles: { x: 'Квартал', y: 'USD' },
+  axisTitles: { x: 'Quartal', y: 'USD' },
   series: [
-    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Выручка', color: '#bfdbfe' },
-    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'План', color: '#ef4444' },
-    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Факт. точки', color: '#1d4ed8' }
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Umsatz', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Plan', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Tatsächliche Punkte', color: '#1d4ed8' }
   ]
 })
 ```
@@ -118,7 +118,7 @@ await drawChart('#chart', {
   width: 600,
   height: 400,
   background: '#ffffff',
-  axisTitles: { x: 'Месяц', y: 'USD' },
+  axisTitles: { x: 'Monat', y: 'USD' },
   point: { radius: 3 },
   line: { width: 2 }
 })

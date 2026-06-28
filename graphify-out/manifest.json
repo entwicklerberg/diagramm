@@ -1,0 +1,392 @@
+{
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/.claude/settings.local.json": {
+    "mtime": 1782490495.5755467,
+    "ast_hash": "4cb2634fad95071a0367527e7d8c3a42",
+    "semantic_hash": "4cb2634fad95071a0367527e7d8c3a42"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/.oxlintrc.json": {
+    "mtime": 1782456836.1813824,
+    "ast_hash": "029f4905006c1fffd96bc863e2d98d3e",
+    "semantic_hash": "029f4905006c1fffd96bc863e2d98d3e"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/package.json": {
+    "mtime": 1782464588.020812,
+    "ast_hash": "d6fd5333230917c509b9967abf09b2df",
+    "semantic_hash": "d6fd5333230917c509b9967abf09b2df"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/postcss.config.js": {
+    "mtime": 1782478446.4209208,
+    "ast_hash": "ef3ba2a81ba19f8ea5ddf625521e96f0",
+    "semantic_hash": "ef3ba2a81ba19f8ea5ddf625521e96f0"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/App.tsx": {
+    "mtime": 1782479577.0537422,
+    "ast_hash": "f13fafe45195564e668b9f5af506ac87",
+    "semantic_hash": "f13fafe45195564e668b9f5af506ac87"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/components/ChartCanvas.tsx": {
+    "mtime": 1782491881.626089,
+    "ast_hash": "aa8b6bf8623e555a7319d75ce63bb7a9",
+    "semantic_hash": "aa8b6bf8623e555a7319d75ce63bb7a9"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/components/CodeBlock.tsx": {
+    "mtime": 1782479882.6312687,
+    "ast_hash": "103ae63bfe642ee4bcc8483e4b291857",
+    "semantic_hash": "103ae63bfe642ee4bcc8483e4b291857"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/components/Hero.tsx": {
+    "mtime": 1782481484.232076,
+    "ast_hash": "700ec5fa06de1bd10468c080610d56bf",
+    "semantic_hash": "700ec5fa06de1bd10468c080610d56bf"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/components/Navbar.tsx": {
+    "mtime": 1782481407.884423,
+    "ast_hash": "4b56373ba9a564394eb1f6deb3bdb8d6",
+    "semantic_hash": "4b56373ba9a564394eb1f6deb3bdb8d6"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/components/Sidebar.tsx": {
+    "mtime": 1782481525.7768939,
+    "ast_hash": "8198b3783d63a1b6abc9b15959adf320",
+    "semantic_hash": "8198b3783d63a1b6abc9b15959adf320"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/index.tsx": {
+    "mtime": 1782481852.175218,
+    "ast_hash": "aa49a18badea885420ca310a88dd9bc0",
+    "semantic_hash": "aa49a18badea885420ca310a88dd9bc0"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/de.json": {
+    "mtime": 1782480776.3160002,
+    "ast_hash": "312ad132500ff5c47dec55319a3576cf",
+    "semantic_hash": "312ad132500ff5c47dec55319a3576cf"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/el.json": {
+    "mtime": 1782481178.1514537,
+    "ast_hash": "a87bd62932ede87b064b39514f218516",
+    "semantic_hash": "a87bd62932ede87b064b39514f218516"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/en.json": {
+    "mtime": 1782480700.807774,
+    "ast_hash": "9b4fde3657ebc1fefa5a423f89dc6380",
+    "semantic_hash": "9b4fde3657ebc1fefa5a423f89dc6380"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/es.json": {
+    "mtime": 1782481070.653152,
+    "ast_hash": "2be6bf209ccd66a163d30b1e27d16520",
+    "semantic_hash": "2be6bf209ccd66a163d30b1e27d16520"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/fr.json": {
+    "mtime": 1782480918.554601,
+    "ast_hash": "86b40a8c54170ae83111436bcd754ac1",
+    "semantic_hash": "86b40a8c54170ae83111436bcd754ac1"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/pt.json": {
+    "mtime": 1782481005.504573,
+    "ast_hash": "eb3f80d0bc82016f3f8aaf023f5f5ed2",
+    "semantic_hash": "eb3f80d0bc82016f3f8aaf023f5f5ed2"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/i18n/locales/ru.json": {
+    "mtime": 1782480852.8179977,
+    "ast_hash": "64c436fa78298502ae86bbceabfd2f29",
+    "semantic_hash": "64c436fa78298502ae86bbceabfd2f29"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/main.tsx": {
+    "mtime": 1782481347.0429208,
+    "ast_hash": "9f49769c517f5bee09463503f4b5732c",
+    "semantic_hash": "9f49769c517f5bee09463503f4b5732c"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/ApiReference.tsx": {
+    "mtime": 1782480118.4981847,
+    "ast_hash": "6583db3f82f7468151af8a21fa8791c8",
+    "semantic_hash": "6583db3f82f7468151af8a21fa8791c8"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/Changelog.tsx": {
+    "mtime": 1782480118.4965358,
+    "ast_hash": "562a175846bfabdc151eb5173b213871",
+    "semantic_hash": "562a175846bfabdc151eb5173b213871"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/Installation.tsx": {
+    "mtime": 1782480118.4952345,
+    "ast_hash": "62047ec016dda5815aead98673c9b9a8",
+    "semantic_hash": "62047ec016dda5815aead98673c9b9a8"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/Introduction.tsx": {
+    "mtime": 1782482156.3976731,
+    "ast_hash": "b4d47c4d10fb3c70457613220d70bb7c",
+    "semantic_hash": "b4d47c4d10fb3c70457613220d70bb7c"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/Options.tsx": {
+    "mtime": 1782480118.5005548,
+    "ast_hash": "c8acaf51e031b570f65ab29b9669f42f",
+    "semantic_hash": "c8acaf51e031b570f65ab29b9669f42f"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/Types.tsx": {
+    "mtime": 1782480118.4992788,
+    "ast_hash": "a8ae8e01d2bca8ad41ddcd9318896c55",
+    "semantic_hash": "a8ae8e01d2bca8ad41ddcd9318896c55"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/AreaChart.tsx": {
+    "mtime": 1782480147.8289473,
+    "ast_hash": "0f8169e2d782bd67ed6412cf6b103372",
+    "semantic_hash": "0f8169e2d782bd67ed6412cf6b103372"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/BarChart.tsx": {
+    "mtime": 1782480147.82957,
+    "ast_hash": "7a7b11e93b102fed3441f3f2348b5f00",
+    "semantic_hash": "7a7b11e93b102fed3441f3f2348b5f00"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/LineChart.tsx": {
+    "mtime": 1782480147.828335,
+    "ast_hash": "aca1143e5313c9516e7710179cf97fe8",
+    "semantic_hash": "aca1143e5313c9516e7710179cf97fe8"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/MixedChart.tsx": {
+    "mtime": 1782480147.8334806,
+    "ast_hash": "d6f34f0a1e6d7afa92fa21bcf9b48e86",
+    "semantic_hash": "d6f34f0a1e6d7afa92fa21bcf9b48e86"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/MultiSeries.tsx": {
+    "mtime": 1782480147.8327956,
+    "ast_hash": "102704807342f08294fc762380469ac0",
+    "semantic_hash": "102704807342f08294fc762380469ac0"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/PieChart.tsx": {
+    "mtime": 1782480147.831309,
+    "ast_hash": "810ef8fe6359ff4e41c452d1dd13702e",
+    "semantic_hash": "810ef8fe6359ff4e41c452d1dd13702e"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/ScatterChart.tsx": {
+    "mtime": 1782480147.8301797,
+    "ast_hash": "12b5b339098401570fa4e5f6ede14678",
+    "semantic_hash": "12b5b339098401570fa4e5f6ede14678"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/pages/examples/ZoomPan.tsx": {
+    "mtime": 1782480147.834196,
+    "ast_hash": "158236eedc8bab27fc3f40f835f99d4b",
+    "semantic_hash": "158236eedc8bab27fc3f40f835f99d4b"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/tailwind.config.js": {
+    "mtime": 1782478402.460609,
+    "ast_hash": "1a0b7f939b7086db287dcbb05caa6e04",
+    "semantic_hash": "1a0b7f939b7086db287dcbb05caa6e04"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/tsconfig.app.json": {
+    "mtime": 1782481751.9273582,
+    "ast_hash": "7b41756b36d1ebd7254b0aa4c3685778",
+    "semantic_hash": "7b41756b36d1ebd7254b0aa4c3685778"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/tsconfig.json": {
+    "mtime": 1782456836.1947074,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/tsconfig.node.json": {
+    "mtime": 1782456836.1954856,
+    "ast_hash": "f9cb81ddcea69ffdab672fc8c48dca66",
+    "semantic_hash": "f9cb81ddcea69ffdab672fc8c48dca66"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/vite.config.ts": {
+    "mtime": 1782462841.3818405,
+    "ast_hash": "2cd867d9dda83e3112aa3e202d36a16a",
+    "semantic_hash": "2cd867d9dda83e3112aa3e202d36a16a"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/package.json": {
+    "mtime": 1782355908.0425096,
+    "ast_hash": "e89080416039b80d46a558dbd97e8d3a",
+    "semantic_hash": "e89080416039b80d46a558dbd97e8d3a"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/charts/area.ts": {
+    "mtime": 1782391617.5477588,
+    "ast_hash": "2eaf82f289e1cbefae439811a91adfe5",
+    "semantic_hash": "2eaf82f289e1cbefae439811a91adfe5"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/charts/bar.ts": {
+    "mtime": 1782391855.3030865,
+    "ast_hash": "451cfbc434526344eefed5be86724a08",
+    "semantic_hash": "451cfbc434526344eefed5be86724a08"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/charts/line.ts": {
+    "mtime": 1782391508.8498278,
+    "ast_hash": "dbd8ec3a120e9ef3e1e482efd48ce196",
+    "semantic_hash": "dbd8ec3a120e9ef3e1e482efd48ce196"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/charts/pie.ts": {
+    "mtime": 1782335083.933382,
+    "ast_hash": "92d92e99788715e4d042cca7145e9b81",
+    "semantic_hash": "92d92e99788715e4d042cca7145e9b81"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/charts/scatter.ts": {
+    "mtime": 1782391734.3035045,
+    "ast_hash": "a9fcc2a2329699c6f9abf10a34c22483",
+    "semantic_hash": "a9fcc2a2329699c6f9abf10a34c22483"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/drawChart.ts": {
+    "mtime": 1782392185.2579222,
+    "ast_hash": "7f88a76c5eba2d04324f86eeb4777a29",
+    "semantic_hash": "7f88a76c5eba2d04324f86eeb4777a29"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/index.ts": {
+    "mtime": 1782368974.498087,
+    "ast_hash": "60dce67bf885db4842991e65b5e23547",
+    "semantic_hash": "60dce67bf885db4842991e65b5e23547"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/interaction/viewRange.test.ts": {
+    "mtime": 1782368365.6196501,
+    "ast_hash": "281e32f0262d2a12c277a75f7320b281",
+    "semantic_hash": "281e32f0262d2a12c277a75f7320b281"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/interaction/viewRange.ts": {
+    "mtime": 1782368308.487019,
+    "ast_hash": "5c98a5826fcef407fee018a84fe87ca7",
+    "semantic_hash": "5c98a5826fcef407fee018a84fe87ca7"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/interaction/zoomPan.ts": {
+    "mtime": 1782368936.0725157,
+    "ast_hash": "fed4c88da2899a48a82df02111864955",
+    "semantic_hash": "fed4c88da2899a48a82df02111864955"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/normalize.test.ts": {
+    "mtime": 1782392409.7150614,
+    "ast_hash": "c02500debd0a3afd0269066227adce31",
+    "semantic_hash": "c02500debd0a3afd0269066227adce31"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/normalize.ts": {
+    "mtime": 1782391319.353982,
+    "ast_hash": "2815b3142726546635ac91481b4e2b77",
+    "semantic_hash": "2815b3142726546635ac91481b4e2b77"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/registry.test.ts": {
+    "mtime": 1782356068.7669606,
+    "ast_hash": "ed602b35b54cbddf908c37c77437e086",
+    "semantic_hash": "ed602b35b54cbddf908c37c77437e086"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/registry.ts": {
+    "mtime": 1782335111.6325052,
+    "ast_hash": "28cf5d4ee58eec145b5f30428fb96740",
+    "semantic_hash": "28cf5d4ee58eec145b5f30428fb96740"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/renderCombo.test.ts": {
+    "mtime": 1782392488.2452996,
+    "ast_hash": "58e54865e1f404c2b7c71bb7771b5f5f",
+    "semantic_hash": "58e54865e1f404c2b7c71bb7771b5f5f"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/renderCombo.ts": {
+    "mtime": 1782392033.5631363,
+    "ast_hash": "c5d6b920dbe1a0366ae1a3fb31733536",
+    "semantic_hash": "c5d6b920dbe1a0366ae1a3fb31733536"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/types.ts": {
+    "mtime": 1782391247.4500194,
+    "ast_hash": "efa766ec42c009f8d43ab4b31ff3c98d",
+    "semantic_hash": "efa766ec42c009f8d43ab4b31ff3c98d"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/utils/axes.ts": {
+    "mtime": 1782368553.1249285,
+    "ast_hash": "1c50b878b699bded8df4561a6b7093da",
+    "semantic_hash": "1c50b878b699bded8df4561a6b7093da"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/utils/canvas.ts": {
+    "mtime": 1782334827.5379262,
+    "ast_hash": "d98c4e6a201d0c4a14e03b5d7c66ef2a",
+    "semantic_hash": "d98c4e6a201d0c4a14e03b5d7c66ef2a"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/utils/colors.test.ts": {
+    "mtime": 1782356047.7451286,
+    "ast_hash": "3824021cf76922abd1035905a5cd3b5c",
+    "semantic_hash": "3824021cf76922abd1035905a5cd3b5c"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/utils/colors.ts": {
+    "mtime": 1782355720.9409907,
+    "ast_hash": "95d935aabc59aa9979ba35e41648d71b",
+    "semantic_hash": "95d935aabc59aa9979ba35e41648d71b"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/utils/scale.ts": {
+    "mtime": 1782368504.461545,
+    "ast_hash": "22693936fc47337db306cb09d1081b19",
+    "semantic_hash": "22693936fc47337db306cb09d1081b19"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/src/utils/xaxis.ts": {
+    "mtime": 1782334852.2930229,
+    "ast_hash": "0cb71f0171db12d80ba6261241dea72c",
+    "semantic_hash": "0cb71f0171db12d80ba6261241dea72c"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/tsconfig.json": {
+    "mtime": 1782334434.5136893,
+    "ast_hash": "09b99f8ea2bdae19624d1e9ebe3f3e16",
+    "semantic_hash": "09b99f8ea2bdae19624d1e9ebe3f3e16"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/tsup.config.ts": {
+    "mtime": 1782334493.7055035,
+    "ast_hash": "fdb338c60b794111baebd60c9c263cea",
+    "semantic_hash": "fdb338c60b794111baebd60c9c263cea"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/website/serve.sh": {
+    "mtime": 1782406192.6011114,
+    "ast_hash": "e48596d73cc23304d86453f752a3d13c",
+    "semantic_hash": "e48596d73cc23304d86453f752a3d13c"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/README.md": {
+    "mtime": 1782403008.8796716,
+    "ast_hash": "3396028fe641e14da8f4841f5901d639",
+    "semantic_hash": "3396028fe641e14da8f4841f5901d639"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/README.md": {
+    "mtime": 1782456836.1793783,
+    "ast_hash": "10495bfcc6c568eca4dab6dd5df795d3",
+    "semantic_hash": "10495bfcc6c568eca4dab6dd5df795d3"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/index.html": {
+    "mtime": 1782456836.182656,
+    "ast_hash": "f315413be9982cfefdca8fddc464e475",
+    "semantic_hash": "f315413be9982cfefdca8fddc464e475"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/examples/index.html": {
+    "mtime": 1782392709.7554457,
+    "ast_hash": "a5a89ff1a3c2814c8d640654073a7ae0",
+    "semantic_hash": "a5a89ff1a3c2814c8d640654073a7ae0"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/website/README.md": {
+    "mtime": 1782403346.5342882,
+    "ast_hash": "94143e8da3bc1f38ba7ab2b9c99f90d1",
+    "semantic_hash": "94143e8da3bc1f38ba7ab2b9c99f90d1"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/website/SETUP.md": {
+    "mtime": 1782406283.2370856,
+    "ast_hash": "b764321122acb4f420c7123ffb70b0b1",
+    "semantic_hash": "b764321122acb4f420c7123ffb70b0b1"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/website/demo.html": {
+    "mtime": 1782403393.7412992,
+    "ast_hash": "2e5645b6ee909d6710cf16a9458187be",
+    "semantic_hash": "2e5645b6ee909d6710cf16a9458187be"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/website/index.html": {
+    "mtime": 1782403313.163259,
+    "ast_hash": "c066b2d578db8472ae51290b745831d1",
+    "semantic_hash": "c066b2d578db8472ae51290b745831d1"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/public/favicon.svg": {
+    "mtime": 1782456836.1845086,
+    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "semantic_hash": "7e840862161341271697daa99a40d76b"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/public/icons.svg": {
+    "mtime": 1782456836.1856112,
+    "ast_hash": "3b4fcfcf393eca4d264dca4a4663bc37",
+    "semantic_hash": "3b4fcfcf393eca4d264dca4a4663bc37"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/assets/hero.png": {
+    "mtime": 1782456836.1892197,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": "aead493361b27e7510691c5d7072dfc1"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/assets/react.svg": {
+    "mtime": 1782456836.190256,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
+  },
+  "/Users/bilokhonov/Documents/Cloude NPM/Diagramm/docs/src/assets/vite.svg": {
+    "mtime": 1782456836.1913233,
+    "ast_hash": "9960a24288958394ac50e57ff638b036",
+    "semantic_hash": "9960a24288958394ac50e57ff638b036"
+  }
+}

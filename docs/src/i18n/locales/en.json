@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "tagline": "Minimalist charts for modern web",
+    "description": "A lightweight and flexible JavaScript library for creating beautiful charts with ease."
+  },
+  "sidebar": {
+    "overview": "Overview",
+    "examples": "Examples",
+    "introduction": "Introduction",
+    "features": "Features",
+    "examplesItem": "Examples",
+    "apiReference": "API Reference",
+    "options": "Options",
+    "methods": "Methods",
+    "types": "Types",
+    "changelog": "Changelog",
+    "lineChart": "Line Chart",
+    "barChart": "Bar Chart",
+    "areaChart": "Area Chart",
+    "pieChart": "Pie Chart",
+    "mixedChart": "Mixed Chart",
+    "license": "License",
+    "size": "Size",
+    "dependencies": "Dependencies"
+  },
+  "intro": {
+    "title": "Introduction",
+    "text": "diagramm is a minimal and easy-to-use charting library that helps you visualize data beautifully with just a few lines of code."
+  },
+  "features": {
+    "title": "Features",
+    "lightweight": "Lightweight",
+    "lightweightDesc": "Tiny size with no dependencies.",
+    "fast": "Fast",
+    "fastDesc": "Optimized for performance.",
+    "customizable": "Customizable",
+    "customizableDesc": "Easily customize colors and styles.",
+    "responsive": "Responsive",
+    "responsiveDesc": "Looks great on any device."
+  },
+  "examples": {
+    "title": "Examples",
+    "line": "Line Chart",
+    "bar": "Bar Chart",
+    "area": "Area Chart",
+    "pie": "Pie Chart",
+    "mixed": "Mixed Chart"
+  },
+  "installation": {
+    "title": "Installation",
+    "via": "Install via npm:"
+  }
+}

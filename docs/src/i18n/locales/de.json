@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "tagline": "Minimalistische Diagramme für das moderne Web",
+    "description": "Eine leichte und flexible JavaScript-Bibliothek zum einfachen Erstellen schöner Diagramme."
+  },
+  "sidebar": {
+    "overview": "Übersicht",
+    "examples": "Beispiele",
+    "introduction": "Einführung",
+    "features": "Funktionen",
+    "examplesItem": "Beispiele",
+    "apiReference": "API-Referenz",
+    "options": "Optionen",
+    "methods": "Methoden",
+    "types": "Typen",
+    "changelog": "Änderungsprotokoll",
+    "lineChart": "Liniendiagramm",
+    "barChart": "Balkendiagramm",
+    "areaChart": "Flächendiagramm",
+    "pieChart": "Kreisdiagramm",
+    "mixedChart": "Gemischtes Diagramm",
+    "license": "Lizenz",
+    "size": "Größe",
+    "dependencies": "Abhängigkeiten"
+  },
+  "intro": {
+    "title": "Einführung",
+    "text": "diagramm ist eine minimale und einfach zu bedienende Diagrammbibliothek, mit der Sie Daten mit nur wenigen Zeilen Code schön visualisieren können."
+  },
+  "features": {
+    "title": "Funktionen",
+    "lightweight": "Leichtgewichtig",
+    "lightweightDesc": "Geringe Größe ohne Abhängigkeiten.",
+    "fast": "Schnell",
+    "fastDesc": "Für Leistung optimiert.",
+    "customizable": "Anpassbar",
+    "customizableDesc": "Farben und Stile einfach anpassen.",
+    "responsive": "Responsiv",
+    "responsiveDesc": "Sieht auf jedem Gerät gut aus."
+  },
+  "examples": {
+    "title": "Beispiele",
+    "line": "Liniendiagramm",
+    "bar": "Balkendiagramm",
+    "area": "Flächendiagramm",
+    "pie": "Kreisdiagramm",
+    "mixed": "Gemischtes Diagramm"
+  },
+  "installation": {
+    "title": "Installation",
+    "via": "Über npm installieren:"
+  }
+}

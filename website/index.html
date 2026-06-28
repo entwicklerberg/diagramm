@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>diagramm - Async Canvas Chart Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .language-btn {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .language-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        main {
+            padding: 40px 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        pre {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .feature-box {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-box h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        footer {
+            background: #f5f5f5;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .language-btn {
+                padding: 6px 12px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>diagramm</h1>
+            <p id="subtitle">Asynchrone Canvas-Diagramm-Bibliothek</p>
+            <div class="language-selector">
+                <button class="language-btn active" onclick="switchLanguage('de')">🇩🇪 Deutsch</button>
+                <button class="language-btn" onclick="switchLanguage('en')">🇬🇧 English</button>
+                <button class="language-btn" onclick="switchLanguage('ru')">🇷🇺 Русский</button>
+                <button class="language-btn" onclick="switchLanguage('fr')">🇫🇷 Français</button>
+                <button class="language-btn" onclick="switchLanguage('pt')">🇵🇹 Português</button>
+                <button class="language-btn" onclick="switchLanguage('es')">🇪🇸 Español</button>
+                <button class="language-btn" onclick="switchLanguage('el')">🇬🇷 Ελληνικά</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- GERMAN -->
+            <section id="de" class="section active">
+                <h2>Installation</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Grundlegende Verwendung</h2>
+                <p>Erstellen Sie einfache Diagramme mit einer einfachen <code>{x, y}</code> Form:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> akzeptiert ein <code>&lt;canvas&gt;</code> Element oder einen CSS Selector String und gibt immer ein <code>Promise&lt;void&gt;</code> zurück. Alle Funktionen in dieser Bibliothek sind asynchron, damit zukünftige Versionen echte asynchrone Arbeiten durchführen können.</p>
+
+                <h2>Diagrammtypen</h2>
+                <p>Wählen Sie den Diagrammtyp mit dem <code>type</code> Attribut. Der Standard ist <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Verfügbare Diagrammtypen</h3>
+                    <ul>
+                        <li><strong>line</strong> - Liniendiagramm (Standard)</li>
+                        <li><strong>area</strong> - Flächendiagramm</li>
+                        <li><strong>bar</strong> - Balkendiagramm</li>
+                        <li><strong>scatter</strong> - Streudiagramm</li>
+                        <li><strong>pie</strong> - Kreisdiagramm</li>
+                    </ul>
+                </div>
+
+                <h2>Mehrere Datenreihen</h2>
+                <p>Verwenden Sie <code>series</code> um mehrere Linien, gruppierte Balken oder mehrere Punktmengen in einem Diagramm zu zeichnen:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Einnahmen', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Ausgaben', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Diagrammtypen kombinieren</h2>
+                <p>Weisen Sie einer Reihe ihren eigenen <code>type</code> zu um Diagrammtypen zu überschreiben:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Quartal', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Umsatz', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Plan', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Tatsächliche Punkte', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Styling und Achsen</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Monat', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Zoom und Panning</h2>
+                <p>Aktivieren Sie Mausrad-Zoom, Drag-to-Pan und Doppelklick-zum-Zurücksetzen mit <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Später zum Löschen:
+controller.destroy()</code></pre>
+            </section>
+
+            <!-- ENGLISH -->
+            <section id="en" class="section">
+                <h2>Installation</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Basic Usage</h2>
+                <p>Create simple charts with a straightforward <code>{x, y}</code> shape:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> accepts a <code>&lt;canvas&gt;</code> element or a CSS selector string, and always returns a <code>Promise&lt;void&gt;</code>. Every function in this library is async, so future versions can do real async work without changing the public API.</p>
+
+                <h2>Chart Types</h2>
+                <p>Set <code>type</code> to choose the chart. The default is <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Available Chart Types</h3>
+                    <ul>
+                        <li><strong>line</strong> - Line chart (default)</li>
+                        <li><strong>area</strong> - Area chart</li>
+                        <li><strong>bar</strong> - Bar chart</li>
+                        <li><strong>scatter</strong> - Scatter plot</li>
+                        <li><strong>pie</strong> - Pie chart</li>
+                    </ul>
+                </div>
+
+                <h2>Multiple Series</h2>
+                <p>Use <code>series</code> to draw multiple lines, grouped bars, or multiple point sets in one chart:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Income', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Expenses', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Combining Chart Types</h2>
+                <p>Give a series its own <code>type</code> to override the chart-level type:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Quarter', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Revenue', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Plan', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Actual Points', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Styling and Axes</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Month', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Zoom and Pan</h2>
+                <p>Enable mouse wheel zoom, drag-to-pan and double-click-to-reset with <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Later, to cleanup:
+controller.destroy()</code></pre>
+            </section>
+
+            <!-- RUSSIAN -->
+            <section id="ru" class="section">
+                <h2>Установка</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Базовое использование</h2>
+                <p>Создавайте простые диаграммы с помощью простой формы <code>{x, y}</code>:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> принимает элемент <code>&lt;canvas&gt;</code> или строку CSS селектора и всегда возвращает <code>Promise&lt;void&gt;</code>. Все функции в этой библиотеке асинхронные, чтобы будущие версии могли выполнять реальную асинхронную работу без изменения публичного API.</p>
+
+                <h2>Типы диаграмм</h2>
+                <p>Установите <code>type</code> для выбора диаграммы. По умолчанию <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Доступные типы диаграмм</h3>
+                    <ul>
+                        <li><strong>line</strong> - Линейная диаграмма (по умолчанию)</li>
+                        <li><strong>area</strong> - Диаграмма площади</li>
+                        <li><strong>bar</strong> - Столбчатая диаграмма</li>
+                        <li><strong>scatter</strong> - Точечная диаграмма</li>
+                        <li><strong>pie</strong> - Круговая диаграмма</li>
+                    </ul>
+                </div>
+
+                <h2>Несколько рядов данных</h2>
+                <p>Используйте <code>series</code> для отрисовки нескольких линий, сгруппированных столбцов или нескольких наборов точек в одной диаграмме:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Доходы', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Расходы', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Объединение типов диаграмм</h2>
+                <p>Дайте серии собственный <code>type</code> для переопределения типа на уровне диаграммы:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Квартал', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Выручка', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'План', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Фактические точки', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Стилизация и оси</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Месяц', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Масштабирование и панорамирование</h2>
+                <p>Включите масштабирование колеса мыши, перетаскивание для панорамирования и двойной щелчок для сброса с помощью <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Позже, для очистки:
+controller.destroy()</code></pre>
+            </section>
+
+            <!-- FRENCH -->
+            <section id="fr" class="section">
+                <h2>Installation</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Utilisation basique</h2>
+                <p>Créez des graphiques simples avec une forme <code>{x, y}</code> simple:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> accepte un élément <code>&lt;canvas&gt;</code> ou une chaîne de sélecteur CSS, et retourne toujours une <code>Promise&lt;void&gt;</code>. Chaque fonction de cette bibliothèque est asynchrone, afin que les futures versions puissent effectuer un vrai travail asynchrone sans changer l'API publique.</p>
+
+                <h2>Types de graphiques</h2>
+                <p>Définissez <code>type</code> pour choisir le graphique. La valeur par défaut est <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Types de graphiques disponibles</h3>
+                    <ul>
+                        <li><strong>line</strong> - Graphique en courbes (par défaut)</li>
+                        <li><strong>area</strong> - Graphique en aires</li>
+                        <li><strong>bar</strong> - Graphique en barres</li>
+                        <li><strong>scatter</strong> - Nuage de points</li>
+                        <li><strong>pie</strong> - Graphique en camembert</li>
+                    </ul>
+                </div>
+
+                <h2>Plusieurs séries</h2>
+                <p>Utilisez <code>series</code> pour dessiner plusieurs lignes, des barres groupées ou plusieurs ensembles de points dans un graphique:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Revenus', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Dépenses', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Combinaison de types de graphiques</h2>
+                <p>Donnez à une série son propre <code>type</code> pour remplacer le type au niveau du graphique:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Trimestre', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Chiffre d\'affaires', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Plan', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Points réels', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Style et axes</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Mois', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Zoom et panoramique</h2>
+                <p>Activez le zoom de la molette de la souris, le déplacement par glissement et la réinitialisation au double-clic avec <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Plus tard, pour nettoyer:
+controller.destroy()</code></pre>
+            </section>
+
+            <!-- PORTUGUESE -->
+            <section id="pt" class="section">
+                <h2>Instalação</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Uso Básico</h2>
+                <p>Crie gráficos simples com uma forma <code>{x, y}</code> simples:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> aceita um elemento <code>&lt;canvas&gt;</code> ou uma string de seletor CSS, e sempre retorna uma <code>Promise&lt;void&gt;</code>. Cada função nesta biblioteca é assíncrona, para que versões futuras possam fazer trabalho assíncrono real sem alterar a API pública.</p>
+
+                <h2>Tipos de Gráficos</h2>
+                <p>Defina <code>type</code> para escolher o gráfico. O padrão é <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Tipos de Gráficos Disponíveis</h3>
+                    <ul>
+                        <li><strong>line</strong> - Gráfico de linhas (padrão)</li>
+                        <li><strong>area</strong> - Gráfico de área</li>
+                        <li><strong>bar</strong> - Gráfico de barras</li>
+                        <li><strong>scatter</strong> - Gráfico de dispersão</li>
+                        <li><strong>pie</strong> - Gráfico de pizza</li>
+                    </ul>
+                </div>
+
+                <h2>Múltiplas Séries</h2>
+                <p>Use <code>series</code> para desenhar várias linhas, barras agrupadas ou vários conjuntos de pontos em um gráfico:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Receita', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Despesa', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Combinando Tipos de Gráficos</h2>
+                <p>Dê a uma série seu próprio <code>type</code> para substituir o tipo do gráfico:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Trimestre', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Faturamento', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Plano', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Pontos Reais', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Estilo e Eixos</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Mês', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Zoom e Deslocamento</h2>
+                <p>Ative o zoom da roda do mouse, deslocamento por arrasto e redefinição ao duplo clique com <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Depois, para limpar:
+controller.destroy()</code></pre>
+            </section>
+
+            <!-- SPANISH -->
+            <section id="es" class="section">
+                <h2>Instalación</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Uso Básico</h2>
+                <p>Cree gráficos simples con una forma <code>{x, y}</code> simple:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> acepta un elemento <code>&lt;canvas&gt;</code> o una cadena de selector CSS, y siempre devuelve una <code>Promise&lt;void&gt;</code>. Cada función en esta biblioteca es asíncrona, para que las versiones futuras puedan hacer trabajos asíncrónos reales sin cambiar la API pública.</p>
+
+                <h2>Tipos de Gráficos</h2>
+                <p>Establezca <code>type</code> para elegir el gráfico. El valor por defecto es <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Tipos de Gráficos Disponibles</h3>
+                    <ul>
+                        <li><strong>line</strong> - Gráfico de líneas (predeterminado)</li>
+                        <li><strong>area</strong> - Gráfico de área</li>
+                        <li><strong>bar</strong> - Gráfico de barras</li>
+                        <li><strong>scatter</strong> - Gráfico de dispersión</li>
+                        <li><strong>pie</strong> - Gráfico de pastel</li>
+                    </ul>
+                </div>
+
+                <h2>Múltiples Series</h2>
+                <p>Use <code>series</code> para dibujar múltiples líneas, barras agrupadas o múltiples conjuntos de puntos en un gráfico:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Ingresos', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Gastos', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Combinación de Tipos de Gráficos</h2>
+                <p>Dé a una serie su propio <code>type</code> para anular el tipo de gráfico:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Trimestre', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Ingresos', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Plan', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Puntos Reales', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Estilo y Ejes</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Mes', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Zoom y Desplazamiento</h2>
+                <p>Active el zoom de la rueda del ratón, desplazamiento por arrastre y reinicio al doble clic con <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Más tarde, para limpiar:
+controller.destroy()</code></pre>
+            </section>
+
+            <!-- GREEK -->
+            <section id="el" class="section">
+                <h2>Εγκατάσταση</h2>
+                <pre><code>npm install diagramm</code></pre>
+
+                <h2>Βασική Χρήση</h2>
+                <p>Δημιουργήστε απλά διαγράμματα με απλό σχήμα <code>{x, y}</code>:</p>
+                <pre><code>import { drawChart } from 'diagramm'
+
+await drawChart('#my-canvas', {
+  x: [1, 2, 3, 4],
+  y: [10, 20, 15, 30]
+})</code></pre>
+
+                <p><code>drawChart</code> δέχεται ένα στοιχείο <code>&lt;canvas&gt;</code> ή μια συμβολοσειρά επιλογέα CSS και επιστρέφει πάντα ένα <code>Promise&lt;void&gt;</code>. Κάθε συνάρτηση σε αυτή τη βιβλιοθήκη είναι ασύγχρονη, ώστε οι μελλοντικές εκδόσεις να μπορούν να κάνουν πραγματικό ασύγχρονο έργο χωρίς να αλλάξουν το δημόσιο API.</p>
+
+                <h2>Τύποι Διαγραμμάτων</h2>
+                <p>Ορίστε <code>type</code> για να επιλέξετε το διάγραμμα. Η προεπιλογή είναι <code>'line'</code>:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'bar', // 'line' | 'area' | 'bar' | 'scatter' | 'pie'
+  x: ['Q1', 'Q2', 'Q3', 'Q4'],
+  y: [40, 55, 32, 60]
+})</code></pre>
+
+                <div class="feature-box">
+                    <h3>Διαθέσιμοι Τύποι Διαγραμμάτων</h3>
+                    <ul>
+                        <li><strong>line</strong> - Διάγραμμα γραμμών (προεπιλογή)</li>
+                        <li><strong>area</strong> - Διάγραμμα περιοχής</li>
+                        <li><strong>bar</strong> - Διάγραμμα ράβδων</li>
+                        <li><strong>scatter</strong> - Σκέδαση σημείων</li>
+                        <li><strong>pie</strong> - Κυκλικό διάγραμμα</li>
+                    </ul>
+                </div>
+
+                <h2>Πολλαπλές Σειρές</h2>
+                <p>Χρησιμοποιήστε <code>series</code> για να σχεδιάσετε πολλές γραμμές, ομαδοποιημένες ράβδους ή πολλά σύνολα σημείων σε ένα διάγραμμα:</p>
+                <pre><code>await drawChart('#chart', {
+  type: 'line',
+  series: [
+    { x: [1, 2, 3], y: [10, 20, 15], label: 'Έσοδα', color: '#3b82f6' },
+    { x: [1, 2, 3], y: [5, 8, 12], label: 'Έξοδα', color: '#ef4444' }
+  ]
+})</code></pre>
+
+                <h2>Συνδυασμός Τύπων Διαγραμμάτων</h2>
+                <p>Δώστε σε μια σειρά δικό της <code>type</code> για να παρακάμψετε τον τύπο διαγράμματος:</p>
+                <pre><code>await drawChart('#chart', {
+  axisTitles: { x: 'Τρίμηνο', y: 'USD' },
+  series: [
+    { type: 'bar', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [40, 55, 32, 60], label: 'Έσοδα', color: '#bfdbfe' },
+    { type: 'line', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [35, 50, 38, 58], label: 'Σχέδιο', color: '#ef4444' },
+    { type: 'scatter', x: ['Q1', 'Q2', 'Q3', 'Q4'], y: [42, 53, 30, 62], label: 'Πραγματικά Σημεία', color: '#1d4ed8' }
+  ]
+})</code></pre>
+
+                <h2>Στυλ και Άξονες</h2>
+                <pre><code>await drawChart('#chart', {
+  x: [1, 2, 3],
+  y: [10, 20, 15],
+  width: 600,
+  height: 400,
+  background: '#ffffff',
+  axisTitles: { x: 'Μήνας', y: 'USD' },
+  point: { radius: 3 },
+  line: { width: 2 }
+})</code></pre>
+
+                <h2>Μεγέθυνση και Κύλιση</h2>
+                <p>Ενεργοποιήστε το μεγέθυνση τροχού ποντικιού, σύρσιμο-για-κύλιση και επαναφορά διπλού κλικ με <code>enableZoomPan</code>:</p>
+                <pre><code>import { drawChart, enableZoomPan } from 'diagramm'
+
+const config = { x: [...], y: [...] }
+await drawChart('#chart', config)
+
+const canvas = document.querySelector('#chart')
+const controller = enableZoomPan(canvas, config)
+
+// Αργότερα, για καθαρισμό:
+controller.destroy()</code></pre>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 diagramm. All rights reserved. | <a href="https://github.com/yourusername/diagramm" style="color: #667eea; text-decoration: none;">GitHub</a> | <a href="https://npmjs.com/package/diagramm" style="color: #667eea; text-decoration: none;">npm</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const translations = {
+            de: { subtitle: 'Asynchrone Canvas-Diagramm-Bibliothek' },
+            en: { subtitle: 'Async Canvas Chart Library' },
+            ru: { subtitle: 'Асинхронная библиотека диаграмм Canvas' },
+            fr: { subtitle: 'Bibliothèque de graphiques Canvas asynchrone' },
+            pt: { subtitle: 'Biblioteca de Gráficos Canvas Assíncrono' },
+            es: { subtitle: 'Biblioteca de Gráficos Canvas Asincrónica' },
+            el: { subtitle: 'Ασύγχρονη Βιβλιοθήκη Διαγραμμάτων Canvas' }
+        };
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            document.getElementById(lang).classList.add('active');
+
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.getElementById('subtitle').textContent = translations[lang].subtitle;
+            localStorage.setItem('preferredLanguage', lang);
+            document.documentElement.lang = lang;
+        }
+
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'de';
+            const btn = document.querySelector(`button[onclick="switchLanguage('${savedLang}')"]`);
+            if (btn) {
+                btn.click();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "tagline": "Graphiques minimalistes pour le web moderne",
+    "description": "Une bibliothèque JavaScript légère et flexible pour créer facilement de beaux graphiques."
+  },
+  "sidebar": {
+    "overview": "Aperçu",
+    "examples": "Exemples",
+    "introduction": "Introduction",
+    "features": "Fonctionnalités",
+    "examplesItem": "Exemples",
+    "apiReference": "Référence API",
+    "options": "Options",
+    "methods": "Méthodes",
+    "types": "Types",
+    "changelog": "Journal des modifications",
+    "lineChart": "Graphique en courbes",
+    "barChart": "Graphique en barres",
+    "areaChart": "Graphique en aires",
+    "pieChart": "Graphique circulaire",
+    "mixedChart": "Graphique mixte",
+    "license": "Licence",
+    "size": "Taille",
+    "dependencies": "Dépendances"
+  },
+  "intro": {
+    "title": "Introduction",
+    "text": "diagramm est une bibliothèque de graphiques minimale et facile à utiliser qui vous aide à visualiser les données magnifiquement en quelques lignes de code."
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "lightweight": "Léger",
+    "lightweightDesc": "Petite taille sans dépendances.",
+    "fast": "Rapide",
+    "fastDesc": "Optimisé pour la performance.",
+    "customizable": "Personnalisable",
+    "customizableDesc": "Personnalisez facilement les couleurs et les styles.",
+    "responsive": "Responsive",
+    "responsiveDesc": "Superbe sur tous les appareils."
+  },
+  "examples": {
+    "title": "Exemples",
+    "line": "Graphique en courbes",
+    "bar": "Graphique en barres",
+    "area": "Graphique en aires",
+    "pie": "Graphique circulaire",
+    "mixed": "Graphique mixte"
+  },
+  "installation": {
+    "title": "Installation",
+    "via": "Installer via npm :"
+  }
+}
