@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react'
-import type { ChartConfig } from '../../../dist/index.js'
-import { drawChart } from '../../../dist/index.js'
+import type { ChartConfig } from 'diagramm'
+import { drawChart } from 'diagramm'
 
 interface ChartCanvasProps {
   config: ChartConfig

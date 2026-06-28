@@ -9,7 +9,7 @@
   "homepage": "https://entwicklerberg.github.io/lazy-srcset_preview",
   "repository": {
     "type": "git",
-    "url": "https://github.com/entwicklerberg/lazy-srcset.git"
+    "url": "https://github.com/entwicklerberg/diagramm"
   },
   "type": "module",
   "main": "./dist/index.cjs",
