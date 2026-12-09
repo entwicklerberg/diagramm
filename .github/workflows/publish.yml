@@ -1,0 +1,41 @@
+name: Publish to npm
+
+# Публикация без токенов и кодов: npm доверяет этому workflow (Trusted Publishing).
+# Запускается, когда пушат тег вида v0.2.0.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write # нужен для Trusted Publishing и провенанса
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing требует npm 11.5.1+
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      # Тег v0.2.0 должен совпадать с version в package.json, иначе публикация отменяется.
+      - name: Check tag matches package version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "v${PKG_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Тег ${GITHUB_REF_NAME} не совпадает с версией ${PKG_VERSION}"
+            exit 1
+          fi
+
+      - run: npm publish --access public

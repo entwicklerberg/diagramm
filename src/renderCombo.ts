@@ -73,6 +73,7 @@ export async function renderCombo(renderCtx: RenderContext, config: NormalizedCo
     yDomain,
     yToPixel: yScale,
     xTitle: config.axisTitles.x,
-    yTitle: config.axisTitles.y
+    yTitle: config.axisTitles.y,
+    theme: config.theme
   })
 }

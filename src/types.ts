@@ -5,6 +5,22 @@ export type CartesianChartType = Exclude<ChartType, 'pie'>
 
 export type DataValue = number | string
 
+/** Every color the chart is painted with. Set any of them through
+ * `ChartConfig.theme` (per chart) or `setDefaultTheme` (for the whole app);
+ * anything left out keeps the built-in light defaults. */
+export interface ChartTheme {
+  /** Canvas fill behind the plot area. */
+  background: string
+  /** Legend labels and axis titles. */
+  text: string
+  /** Axis tick labels (numbers and category names). */
+  tickText: string
+  /** Axis lines and tick marks. */
+  axis: string
+  /** Colors for series that have no explicit `color`, used by series index. */
+  palette: string[]
+}
+
 /** A numeric window into one axis. min/max are in data space, not pixels. */
 export type ViewRange = [number, number]
 
@@ -31,7 +47,10 @@ export interface ChartConfig {
   series?: SeriesInput[]
   width?: number
   height?: number
+  /** Canvas background. Shorthand for `theme.background`; wins over it. */
   background?: string
+  /** Colors of the chart. Overrides the global default theme field by field. */
+  theme?: Partial<ChartTheme>
   axisTitles?: {
     x?: string
     y?: string
@@ -66,6 +85,7 @@ export interface NormalizedConfig {
   width: number
   height: number
   background: string
+  theme: ChartTheme
   axisTitles: { x: string; y: string }
   pointRadius: number
   lineWidth: number

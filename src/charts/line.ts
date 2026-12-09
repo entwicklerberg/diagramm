@@ -28,7 +28,8 @@ export const drawLine: ChartRenderer = async ({ ctx, width, height }, config) =>
     yDomain,
     yToPixel: yScale,
     xTitle: config.axisTitles.x,
-    yTitle: config.axisTitles.y
+    yTitle: config.axisTitles.y,
+    theme: config.theme
   })
 }
 

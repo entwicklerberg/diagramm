@@ -21,7 +21,7 @@ export const drawPie: ChartRenderer = async ({ ctx, width, height }, config) => 
     angle += slice
   })
 
-  drawLegend(ctx, series, cx, cy, radius)
+  drawLegend(ctx, series, cx, cy, radius, config.theme.text)
 }
 
 function drawLegend(
@@ -29,7 +29,8 @@ function drawLegend(
   series: NormalizedSeries,
   cx: number,
   cy: number,
-  radius: number
+  radius: number,
+  textColor: string
 ): void {
   ctx.save()
   ctx.font = '11px sans-serif'
@@ -40,7 +41,7 @@ function drawLegend(
     const y = startY + i * 16
     ctx.fillStyle = series.colors[i] ?? series.colors[0] ?? '#3b82f6'
     ctx.fillRect(cx + radius + 12, y - 5, 10, 10)
-    ctx.fillStyle = '#334155'
+    ctx.fillStyle = textColor
     ctx.fillText(String(label), cx + radius + 28, y)
   })
   ctx.restore()
