@@ -1,4 +1,5 @@
-export type { ChartConfig, ChartType, DataValue, SeriesInput, ViewRange } from './types'
+export type { ChartConfig, ChartTheme, ChartType, DataValue, SeriesInput, ViewRange } from './types'
+export { setDefaultTheme, resetDefaultTheme, DEFAULT_THEME } from './theme'
 export { drawChart } from './drawChart'
 export { drawLine } from './charts/line'
 export { drawArea } from './charts/area'

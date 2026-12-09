@@ -109,6 +109,31 @@ array of strings (cycled per point/sector):
 If omitted, colors are assigned from a built-in default palette by series
 index.
 
+## Theme (colors)
+
+Every color the chart paints is set through a theme. Set it per chart with
+`theme`, or once for the whole app with `setDefaultTheme`. Fields you leave
+out keep the light defaults, and a chart's own `theme` beats the global one.
+
+```ts
+import { drawChart, setDefaultTheme } from 'diagramm'
+
+// Once, at app start (e.g. when the dark theme is applied):
+setDefaultTheme({
+  background: '#151B23', // canvas fill
+  text: '#e2e8f0',       // legend and axis titles
+  tickText: '#94a3b8',   // tick labels
+  axis: '#475569',       // axis lines
+  palette: ['#60a5fa', '#f87171', '#34d399'] // colors for series without `color`
+})
+
+// Or per chart:
+await drawChart('#chart', { x: [1, 2], y: [3, 4], theme: { text: '#000' } })
+```
+
+`background` on the config is still accepted and wins over `theme.background`.
+Explicit `color` on a series always beats the palette.
+
 ## Styling and axes
 
 ```ts

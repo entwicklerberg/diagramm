@@ -1,17 +1,9 @@
-const DEFAULT_PALETTE = [
-  '#3b82f6',
-  '#ef4444',
-  '#10b981',
-  '#f59e0b',
-  '#8b5cf6',
-  '#ec4899',
-  '#14b8a6',
-  '#f97316'
-]
+import { DEFAULT_THEME } from '../theme'
 
-export function paletteColor(index: number): string {
-  const i = ((index % DEFAULT_PALETTE.length) + DEFAULT_PALETTE.length) % DEFAULT_PALETTE.length
-  return DEFAULT_PALETTE[i]!
+/** Цвет серии по индексу из палитры (по умолчанию встроенной); индекс выходит за длину - идём по кругу. */
+export function paletteColor(index: number, palette: string[] = DEFAULT_THEME.palette): string {
+  const i = ((index % palette.length) + palette.length) % palette.length
+  return palette[i]!
 }
 
 /** Resolve a series' color spec into exactly one color per data point.
@@ -19,11 +11,12 @@ export function paletteColor(index: number): string {
 export function resolveSeriesColors(
   color: string | string[] | undefined,
   pointCount: number,
-  seriesIndex: number
+  seriesIndex: number,
+  palette: string[] = DEFAULT_THEME.palette
 ): string[] {
   if (Array.isArray(color) && color.length > 0) {
     return Array.from({ length: pointCount }, (_, i) => color[i % color.length]!)
   }
-  const resolved = typeof color === 'string' ? color : paletteColor(seriesIndex)
+  const resolved = typeof color === 'string' ? color : paletteColor(seriesIndex, palette)
   return Array.from({ length: pointCount }, () => resolved)
 }

@@ -1,4 +1,5 @@
 import type { PlotArea } from './scale'
+import type { ChartTheme } from '../types'
 
 export interface AxisOptions {
   area: PlotArea
@@ -8,14 +9,15 @@ export interface AxisOptions {
   yToPixel: (value: number) => number
   xTitle: string
   yTitle: string
+  theme: ChartTheme
 }
 
 export function drawAxes(ctx: CanvasRenderingContext2D, opts: AxisOptions): void {
-  const { area, xLabels, xPositions, yDomain, yToPixel, xTitle, yTitle } = opts
+  const { area, xLabels, xPositions, yDomain, yToPixel, xTitle, yTitle, theme } = opts
 
   ctx.save()
-  ctx.strokeStyle = '#94a3b8'
-  ctx.fillStyle = '#475569'
+  ctx.strokeStyle = theme.axis
+  ctx.fillStyle = theme.tickText
   ctx.lineWidth = 1
   ctx.font = '11px sans-serif'
 
@@ -50,6 +52,7 @@ export function drawAxes(ctx: CanvasRenderingContext2D, opts: AxisOptions): void
     ctx.fillText(label, x, area.top + area.height + 6)
   }
 
+  ctx.fillStyle = theme.text
   if (xTitle) {
     ctx.textAlign = 'center'
     ctx.textBaseline = 'bottom'
