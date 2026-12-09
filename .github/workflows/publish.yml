@@ -1,11 +1,12 @@
 name: Publish to npm
 
 # Публикация без токенов и кодов: npm доверяет этому workflow (Trusted Publishing).
-# Запускается, когда пушат тег вида v0.2.0.
+# Запускается тегом v* или вручную (workflow_dispatch) для диагностики.
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,20 +18,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # registry-url не указываем: setup-node создаёт .npmrc с пустым токеном, и npm перестаёт использовать OIDC Trusted Publisher.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # Trusted Publishing требует npm 11.5.1+
-      - run: npm install -g npm@latest
+      - name: Diagnostics (versions and OIDC env, no secret values)
+        run: |
+          echo "node: $(node -v)"
+          echo "npm (before upgrade): $(npm -v)"
+          npm install -g npm@latest
+          echo "npm (after upgrade): $(npm -v)"
+          echo "which npm: $(which npm)"
+          echo "ACTIONS_ID_TOKEN_REQUEST_URL set: ${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}"
+          echo "ACTIONS_ID_TOKEN_REQUEST_TOKEN set: ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+yes}"
+          echo "NODE_AUTH_TOKEN set: ${NODE_AUTH_TOKEN:+yes}"
+          echo "repository: $(node -p "require('./package.json').repository.url")"
+          echo "GITHUB_REPOSITORY: ${GITHUB_REPOSITORY}  GITHUB_WORKFLOW_REF: ${GITHUB_WORKFLOW_REF}"
 
       - run: npm ci
       - run: npm test
       - run: npm run build
 
-      # Тег v0.2.0 должен совпадать с version в package.json, иначе публикация отменяется.
+      # Для тега v0.2.0 версия в package.json должна совпадать; при ручном запуске проверка пропускается.
       - name: Check tag matches package version
+        if: github.ref_type == 'tag'
         run: |
           PKG_VERSION="$(node -p "require('./package.json').version")"
           if [ "v${PKG_VERSION}" != "${GITHUB_REF_NAME}" ]; then
